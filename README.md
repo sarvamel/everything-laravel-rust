@@ -119,16 +119,20 @@ After that:
 2. Replace the sample config, command, and migration with your package's.
 3. Add host tables under `tests/database/migrations/`.
 4. Register anything else the package needs in `src/provider.rs`.
-5. Remove `publish = false` from `Cargo.toml` when the package is ready.
+5. Set `version`, `repository`, `description`, and `include` for the new package before publishing.
 6. Run `just test`, `just test-pg`, and `just lint`.
 
 ## Publishing
 
 ```sh
 just package        # cargo package --list
-cargo publish --dry-run
-cargo publish
+cargo publish -p everything-laravel --dry-run --features sqlite
+cargo publish -p everything-laravel --features sqlite
 ```
+
+The crate has no default database driver, so publish verification must enable one. Use
+`--features sqlite` (or `postgres`/`mysql`) when running `cargo publish`; docs.rs enables `sqlite`
+through the package metadata.
 
 Keep `Cargo.lock` committed. When publishing, verify that migrations and documentation are in the
 archive and that `target/`, `.env`, and `playground/` are not.
@@ -142,7 +146,8 @@ testing against it.
 - The package depends on `laravel-rust` with `default-features = false` so installing it never
   forces Inertia, MiniJinja, or a database driver on an application.
 - The `sqlite`, `postgres`, and `mysql` features exist only so the crate can build on its own for
-  `cargo publish` and docs.rs. Applications use their own driver feature.
+  `cargo publish` and docs.rs. Applications use their own driver feature. Publish verification
+  therefore needs one of them enabled explicitly.
 - Migrations are registered by the provider, and `build.rs` watches the migration directories so
   new files trigger a rebuild.
 - Do not add a `rust-toolchain.toml` that pins an old toolchain unless you want every contributor

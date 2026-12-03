@@ -23,6 +23,14 @@ docs:
 package:
     cargo package -p everything-laravel --list
 
+# Verify the crate as crates.io builds it, without uploading.
+publish-dry-run:
+    cargo publish -p everything-laravel --dry-run --features sqlite
+
+# Publish the crate to crates.io.
+publish:
+    cargo publish -p everything-laravel --features sqlite
+
 # Create playground/.env and a fresh APP_KEY.
 setup:
     cd playground && laravel key:generate

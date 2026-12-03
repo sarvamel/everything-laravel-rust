@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-04
 
 - Split the identities: GitHub repository `everything-laravel-rust`, crate `everything-laravel`,
   and self-reference `everything`.

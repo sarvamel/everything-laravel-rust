@@ -9,8 +9,6 @@ repository = "https://github.com/sarvamel/everything-laravel-rust"
 readme = "README.md"
 keywords = ["laravel", "package", "template", "rust"]
 categories = ["development-tools", "web-programming"]
-# Remove this line when the package is ready to publish.
-publish = false
 include = [
     "src/**",
     "database/migrations/**",
