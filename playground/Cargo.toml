@@ -1,0 +1,10 @@
+[package]
+name = "playground"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[dependencies]
+everything-laravel = { path = ".." }
+laravel-rust = { version = "0.1.5", features = ["database-postgres"] }
