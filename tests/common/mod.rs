@@ -1,4 +1,4 @@
-#![allow(dead_code)]
+#![allow(dead_code, missing_docs)]
 
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::foundation::{Application, ApplicationBuilder};
@@ -23,6 +23,7 @@ pub struct User {
     pub updated_at: Timestamp,
 }
 
+/// Build the test application shared by the package's integration tests.
 pub fn configure() -> ApplicationBuilder {
     let builder = Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -33,6 +34,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
+        .with_envs([("EVERYTHING_GREETING", "Hello from everything")])
         .refresh_database();
 
     // Local runs use SQLite in memory. CI sets TEST_DATABASE_URL to run the
@@ -53,6 +55,7 @@ pub fn configure() -> ApplicationBuilder {
     }
 }
 
+/// Create a fresh application for one test.
 pub fn create() -> Application {
     configure().create()
 }

@@ -1,4 +1,12 @@
+//! Rebuilds the crate when embedded migrations, views, or assets change.
+
 fn main() {
-    println!("cargo::rerun-if-changed=database/migrations");
-    println!("cargo::rerun-if-changed=tests/database/migrations");
+    for path in [
+        "database/migrations",
+        "tests/database/migrations",
+        "resources/views",
+        "public",
+    ] {
+        println!("cargo::rerun-if-changed={path}");
+    }
 }

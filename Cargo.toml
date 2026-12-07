@@ -3,17 +3,17 @@ name = "everything-laravel"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
-description = "A Laravel for Rust package template with a database-backed service provider, migrations, tests, and a playground application."
+description = "A Laravel for Rust package template with a database-backed service provider, routes, views, assets, migrations, tests, and a playground application."
 license = "MIT"
 repository = "https://github.com/sarvamel/everything-laravel-rust"
 readme = "README.md"
 keywords = ["laravel", "package", "template", "rust"]
 categories = ["development-tools", "web-programming"]
-# Remove this line when the package is ready to publish.
-publish = false
 include = [
     "src/**",
     "database/migrations/**",
+    "resources/views/**",
+    "public/**",
     "docs/**",
     "README.md",
     "LICENSE.md",
@@ -28,8 +28,20 @@ name = "everything_laravel"
 members = ["playground"]
 resolver = "3"
 
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+[lints]
+workspace = true
+
 [dependencies]
-laravel-rust = { version = "0.1.5", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.1.6", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 
@@ -44,7 +56,7 @@ mysql = ["laravel-rust/database-mysql"]
 features = ["sqlite"]
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.5", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.1.6", default-features = false, features = ["database-sqlite", "minijinja"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 
 [profile.dev]
