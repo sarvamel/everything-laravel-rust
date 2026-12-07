@@ -1,6 +1,6 @@
 [package]
 name = "everything-laravel"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "A Laravel for Rust package template with a database-backed service provider, routes, views, assets, migrations, tests, and a playground application."
