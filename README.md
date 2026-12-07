@@ -1,5 +1,12 @@
 # everything-laravel-rust
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-lockup-dark.svg">
+    <img src="assets/logo-lockup.svg" alt="everything" width="420">
+  </picture>
+</p>
+
 A working starting point for building [Laravel for Rust](https://crates.io/crates/laravel-rust)
 packages. It is also the development environment: a package crate, a test harness that runs on
 SQLite and PostgreSQL, a playground application, Docker services, `just` recipes, and CI.
