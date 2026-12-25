@@ -25,7 +25,14 @@ if ! grep -q '^name = "everything-laravel"$' Cargo.toml; then
     exit 1
 fi
 
-repo="${name}-rust"
+# Legacy crates keep the `<stem>-laravel-rust` repository name; a plain
+# crate name is its own repository name (plain derivation).
+base_name="${name%-laravel}"
+if [ "$name" != "$base_name" ]; then
+    repo="${base_name}-laravel-rust"
+else
+    repo="$name"
+fi
 snake="${name//-/_}"
 self_env="${self//-/_}"
 self_upper="$(printf '%s' "$self_env" | tr '[:lower:]' '[:upper:]')"
